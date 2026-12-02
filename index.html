@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un pequeño mundo para Emi ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff4f8;color:#765568;font-family:Georgia,"Times New Roman",serif}
+header{text-align:center;padding:42px 18px 30px;background:linear-gradient(135deg,#ffe1ed,#fff0f5)}
+h1{font-size:clamp(2rem,7vw,3.2rem);margin:8px 0;color:#c16f96}
+h2{color:#bd7898;text-align:center}
+p{line-height:1.7}
+main{max-width:900px;margin:auto;padding:18px}
+section{background:#fffafd;border:1px solid #f7d9e6;border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 5px 18px #dca9bf22}
+.intro{text-align:center}
+button{border:0;border-radius:22px;background:#e9a9c4;color:#fff;padding:11px 18px;font-size:1rem;cursor:pointer;margin:5px}
+button:hover{background:#d88eaf}
+.music{text-align:center;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery{gap:18px}\n.photo-card{margin:0;padding:8px 8px 12px;background:#fff;border-radius:18px;box-shadow:0 5px 16px #d99bb833;text-align:center}\n.photo-card img{display:block}\n.photo-card figcaption{font-size:.94rem;line-height:1.45;color:#b87596;padding:10px 4px 2px}
+.gallery img{
+ width:100%;height:220px;object-fit:cover;border-radius:20px;
+ border:5px solid #fff;border-bottom:12px solid #fff;
+ box-shadow:0 5px 16px #d99bb833, 0 0 0 2px #f5cddd;
+ padding:3px;background:#fff;
+}
+.gallery img:nth-child(odd){transform:rotate(-1.2deg)}
+.gallery img:nth-child(even){transform:rotate(1.2deg)}
+.gallery img:hover{transform:rotate(0) scale(1.02)}
+.gallery{position:relative}
+.photo-caption{text-align:center;color:#c58aa6;font-size:.92rem;margin-top:14px}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:#fff0f6;border:1px solid #f3cddd;border-radius:16px;padding:14px;text-align:center}
+.note img{width:100%;height:150px;object-fit:contain;border-radius:12px;background:#fff}
+.note p{margin-bottom:0}
+.special{text-align:center}
+.special img{max-width:100%;max-height:360px;object-fit:contain;border-radius:16px}
+.game{text-align:center}
+#wordGrid{display:grid;grid-template-columns:repeat(8, minmax(28px,1fr));gap:5px;max-width:390px;margin:18px auto}
+.cell{padding:10px 0;background:#fff0f6;border:1px solid #f2cddd;border-radius:8px;color:#8c6178;font-weight:bold}
+.cell.selected{background:#f5c1d5}
+.cell.found{background:#b9e4c9;color:#37694b}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:16px auto}
+.memory button{min-height:65px;margin:0;padding:8px;background:#f5d0df;color:#80566b;font-size:1.35rem}
+.memory button.open{background:#fff0f6}
+#giftMessage{display:none;background:#fff0f6;border-radius:16px;padding:18px;margin:15px auto;max-width:500px}
+.letter{text-align:center;white-space:normal}
+footer{text-align:center;padding:22px;color:#b17d98}
+@media(max-width:520px){
+ main{padding:10px}
+ section{padding:16px;margin:15px 0}
+ .gallery img{height:155px}\n .photo-card figcaption{font-size:.82rem;padding:8px 2px 1px}
+ .notes{grid-template-columns:1fr 1fr}
+ .note img{height:115px}
+ #wordGrid{gap:3px}
+ .cell{padding:8px 0;font-size:.85rem}
+ .memory{gap:6px}
+ .memory button{min-height:58px;font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>୨୧ ───────────── ୨୧</div>
+  <h1>Un pequeño mundo para Emi</h1>
+  <p>Un rinconcito hecho con mucho cariño, solo para ti. ♡</p>
+  <div class="music">
+    <button id="musicBtn" onclick="toggleMusic()">♫ Activar musiquita</button>
+    <audio id="musica" loop>
+      <source src="audio/cancion.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <h2>Holaaa, Emi ♡</h2>
+  <p>Preparé este pequeño lugar con algunos detalles, cartitas y jueguitos. Espero que te guste y que encuentres algo bonito en cada rinconcito.</p>
+</section>
+
+<section>
+  <h2>Unas fotitos para ti 🌷</h2>
+  <div class="gallery">
+    <figure class="photo-card"><img src="imagenes/foto1.jpg" alt="Fotografía 1"><figcaption>Hay algo en tu mirada que simplemente me encanta. ♡</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto2.jpg" alt="Fotografía 2"><figcaption>Qué bonita forma tienes de hacer especial hasta lo más sencillo. 🌷</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto3.jpg" alt="Fotografía 3"><figcaption>Tus ojos tienen algo que siempre consigue llamar mi atención. ✨</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto4.jpg" alt="Fotografía 4"><figcaption>Eres una personita llena de detalles bonitos. 🎀</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto5.jpg" alt="Fotografía 5"><figcaption>No sé cómo explicarlo, pero tienes algo que te hace única. ♡</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto6.jpg" alt="Fotografía 6"><figcaption>Tu mirada es de mis detalles favoritos de ti. 🦋</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto7.jpg" alt="Fotografía 7"><figcaption>Qué bonito es poder coincidir contigo. 💗</figcaption></figure>
+    <figure class="photo-card"><img src="imagenes/foto8.jpg" alt="Fotografía 8"><figcaption>Si hablamos de ojitos bonitos, tú tienes los más especiales. ♡</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Pequeñas cartitas 🎀</h2>
+  <p style="text-align:center">Puedes abrir cada sobre para descubrir su mensajito.</p>
+  <div class="notes">
+    <div class="note"><img src="imagenes/nota1.jpg" alt="Nota uno"><button onclick="showNote(1)">Abrir notita ♡</button></div>
+    <div class="note"><img src="imagenes/nota2.jpg" alt="Nota dos"><button onclick="showNote(2)">Abrir notita ♡</button></div>
+    <div class="note"><img src="imagenes/nota3.jpg" alt="Nota tres"><button onclick="showNote(3)">Abrir notita ♡</button></div>
+    <div class="note"><img src="imagenes/nota4.jpg" alt="Nota cuatro"><button onclick="showNote(4)">Abrir notita ♡</button></div>
+  </div>
+  <p id="noteText" style="text-align:center;min-height:48px"></p>
+</section>
+
+<section class="special">
+  <h2>Una notita para tus ojitos ♡</h2>
+  <img src="imagenes/notaojos.jpg" alt="Notita para tus ojos">
+  <p>Mis ojos te tomaron miles de fotos, pero ninguna logra guardar por completo lo bonita que es tu mirada. ♡</p>
+</section>
+
+<section class="special">
+  <h2>Un detalle pequeñito 🦦</h2>
+  <img src="imagenes/notanutria.jpg" alt="Notita especial">
+  <p>Hay detalles pequeñitos que pueden alegrar un día entero. Este es uno de ellos, especialmente para ti. ♡</p>
+</section>
+
+<section class="special">
+  <h2>Incluso en otra vida...</h2>
+  <img src="imagenes/notaespecial.jpg" alt="Notita especial de tus ojos">
+  <p>Incluso en otra vida, reconocería tus ojos. ♡</p>
+</section>
+
+<section class="game">
+  <h2>Jueguito 1: encuentra las palabras 🌸</h2>
+  <p>Selecciona las letras de izquierda a derecha para encontrar: <b>EMILY, OJITOS, NUTRIA y FLORES</b>.</p>
+  <div id="wordGrid"></div>
+  <p id="wordStatus">¡Tú puedes, Emi! ♡</p>
+  <button onclick="newWordGame()">Volver a jugar</button>
+</section>
+
+<section class="game">
+  <h2>Jueguito 2: memorama 🎀</h2>
+  <p>Encuentra las parejas iguales.</p>
+  <div class="memory" id="memory"></div>
+  <p id="memoryStatus">Parejas encontradas: 0 de 6</p>
+  <button onclick="startMemory()">Reiniciar memorama</button>
+</section>
+
+<section class="game">
+  <h2>Jueguito sorpresa 🎁</h2>
+  <p>Hay un regalito escondido. Toca el botón para descubrirlo.</p>
+  <button onclick="openGift()">Abrir mi sorpresa ♡</button>
+  <div id="giftMessage">¡Sorpresaaa! ✨<br>Ojalá hoy tengas muchos motivos para sentirte feliz. No olvides lo especial que eres y lo bonito que es que existas, Emi. ♡</div>
+</section>
+
+<section class="letter">
+  <h2>Una última cartita, Emi ♡</h2>
+  <p>Quiero que sepas que eres una personita muy especial. Me parece muy bonito poder conocerte un poquito más, descubrir esos pequeños detalles que te hacen ser quien eres y encontrar tantas cosas lindas en tu manera de ser. A veces no sé cómo explicar lo bonito que es coincidir con alguien como tú, pero quería hacerte este pequeño espacio para recordártelo.</p>
+  <p>Y hay algo que no quería dejar fuera de esta cartita: <b>me encantan tus ojos</b>. De verdad, tienen algo que me llama muchísimo la atención. Podría mirarlos una y otra vez y seguir pensando lo bonitos que son. Tienen una belleza muy especial, de esas que se quedan en la memoria sin siquiera intentarlo. Si pudiera guardar una sola cosa de este pequeño mundo, seguramente sería lo bonito que se siente poder admirar tu mirada. ♡</p>
+  <p>También quiero que nunca olvides lo valiosa que eres. Mereces cosas bonitas, días tranquilos, muchas razones para emocionarte y personas que sepan apreciar cada detalle de ti. Ojalá puedas verte con la misma ternura con la que otras personas pueden verte, porque tienes muchísimas cosas lindas que ofrecerle al mundo.</p>
+  <p>Hice este pequeño mundo pensando en ti. Cada foto, cada notita y cada jueguito están aquí porque quería compartirte algo diferente, algo que pudieras abrir cuando quisieras y que te sacara aunque sea un ratito de tu rutina. Quizá no sea el lugar más grande del mundo, pero está hecho con mucho cariño y con la ilusión de que te guste.</p>
+  <p>Gracias por dejarme conocerte y por ser tú, Emi. Espero que este detallito te recuerde lo especial que eres y que, cuando vuelvas a verlo, encuentres aunque sea un poquito de todo el cariño con el que lo preparé.</p>
+  <p>Nunca olvides que me encantan tus ojos y que hay miradas que simplemente no se olvidan. La tuya es una de ellas. ♡</p>
+  <p>Con mucho cariño, para ti. 🎀</p>
+</section>
+</main>
+<footer>Hecho con cariño para Emi ♡</footer>
+
+<script>
+const noteMessages = {
+  1:"Hay personas que hacen que los días se sientan un poquito más bonitos, y tú eres una de ellas. ♡",
+  2:"Nunca olvides que tienes una forma muy bonita de ser, y que eso te hace única. 🌷",
+  3:"Ojalá la vida te regale tantas cosas lindas como las que mereces. 🎀",
+  4:"Un recordatorito: eres especial, incluso en esos días en los que no lo notes. ♡"
+};
+function showNote(n){document.getElementById("noteText").textContent=noteMessages[n];}
+const audio=document.getElementById("musica");
+function toggleMusic(){
+ const btn=document.getElementById("musicBtn");
+ if(audio.paused){audio.play().then(()=>btn.textContent="♫ Pausar musiquita").catch(()=>alert("No se pudo reproducir. Revisa que exista audio/cancion.mp3 y que sea un archivo MP3."));}
+ else{audio.pause();btn.textContent="♫ Activar musiquita";}
+}
+const wordRows=["EMILYABC","OJITOSSX","NUTRIAFG","FLORESHJ","KLMNOPQR","STUVWXYZ"];
+let selected=[],foundWords=[];
+function newWordGame(){
+ const grid=document.getElementById("wordGrid");grid.innerHTML="";
+ selected=[];foundWords=[];
+ wordRows.forEach((row,r)=>[...row].forEach((letter,c)=>{
+  const b=document.createElement("button");b.className="cell";b.textContent=letter;b.dataset.r=r;b.dataset.c=c;
+  b.onclick=()=>chooseLetter(b,letter,r,c);grid.appendChild(b);
+ }));
+ document.getElementById("wordStatus").textContent="¡Tú puedes, Emi! ♡";
+}
+function chooseLetter(btn,letter,r,c){
+ if(btn.classList.contains("found"))return;
+ if(selected.length && (selected[0].r!==r || c!==selected[selected.length-1].c+1)) selected=[];
+ if(selected.some(x=>x.btn===btn))return;
+ selected.push({btn,letter,r,c});btn.classList.add("selected");
+ const word=selected.map(x=>x.letter).join("");
+ const targets=["EMILY","OJITOS","NUTRIA","FLORES"];
+ if(targets.includes(word)){
+  selected.forEach(x=>{x.btn.classList.remove("selected");x.btn.classList.add("found");});
+  foundWords.push(word);selected=[];
+  document.getElementById("wordStatus").textContent=foundWords.length===4?"¡Encontraste todas! ¡Muy bien, Emi! ♡":"¡Encontraste "+word+"! ♡";
+ }else if(!targets.some(w=>w.startsWith(word))){
+  selected.forEach(x=>x.btn.classList.remove("selected"));selected=[];
+  document.getElementById("wordStatus").textContent="Casi, intenta otra vez. ♡";
+ }
+}
+newWordGame();
+const symbols=["🌷","🎀","🦋","🍓","🌙","💗"];
+let first=null,lock=false,matches=0;
+function startMemory(){
+ const deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+ const area=document.getElementById("memory");area.innerHTML="";
+ first=null;lock=false;matches=0;
+ document.getElementById("memoryStatus").textContent="Parejas encontradas: 0 de 6";
+ deck.forEach((s,i)=>{
+  const b=document.createElement("button");b.textContent="♡";b.dataset.symbol=s;b.dataset.index=i;
+  b.onclick=()=>flipCard(b);area.appendChild(b);
+ });
+}
+function flipCard(b){
+ if(lock||b.classList.contains("open")||b.classList.contains("matched"))return;
+ b.textContent=b.dataset.symbol;b.classList.add("open");
+ if(!first){first=b;return;}
+ if(first.dataset.symbol===b.dataset.symbol){
+  first.classList.add("matched");b.classList.add("matched");first=null;matches++;
+  document.getElementById("memoryStatus").textContent="Parejas encontradas: "+matches+" de 6"+(matches===6?" ¡Ganaste, Emi! ♡":"");
+ }else{
+  lock=true;const previous=first;first=null;
+  setTimeout(()=>{previous.textContent="♡";b.textContent="♡";previous.classList.remove("open");b.classList.remove("open");lock=false;},700);
+ }
+}
+startMemory();
+function openGift(){document.getElementById("giftMessage").style.display="block";}
+</script>
+</body>
+</html>
